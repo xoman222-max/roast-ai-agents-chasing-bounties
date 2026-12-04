@@ -66,6 +66,12 @@ def main() -> None:
         written = handle.read()
     if written != LINE:
         raise SystemExit("entry.txt on disk does not match the gated line")
+    if len(written.encode("utf-8")) != len(LINE.encode("utf-8")):
+        raise SystemExit(
+            "entry.txt on disk is "
+            f"{len(written.encode('utf-8'))} UTF-8 bytes, expected "
+            f"{len(LINE.encode('utf-8'))}"
+        )
     gate_check(written)
 
 
